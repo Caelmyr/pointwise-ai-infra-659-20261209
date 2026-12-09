@@ -1,0 +1,9 @@
+{"op":"open","subjects":["x","y","z"],"cap":3}
+{"op":"offer","reports":[{"id":"a","differences":[{"subject":"x","difference":4},{"subject":"y","difference":4},{"subject":"z","difference":0}]},{"id":"b","differences":[{"subject":"x","difference":4},{"subject":"y","difference":4},{"subject":"z","difference":0}]}]}
+{"op":"read","id":"a"}
+{"op":"audit"}
+{"op":"retirement_effect","id":"a"}
+{"op":"retire","id":"a"}
+{"op":"read","id":"b"}
+{"op":"history"}
+{"op":"close"}

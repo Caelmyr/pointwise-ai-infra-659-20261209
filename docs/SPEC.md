@@ -1,0 +1,9 @@
+# Scientific data specification
+
+Opening an experiment registers 1–10 subject names in a shared, immutable order and sets an allowed count between zero and the total number of equally weighted sign assignments. The assignment number is a nonnegative integer in `0..2^n-1`, with binary place zero corresponding to the first subject. An assignment's set bits identify subjects whose sign is reversed. The observed statistic uses no sign reversal. The one-sided tail includes a statistic equal to or greater than the observed statistic.
+
+A report is `{"id":"arm-a","differences":[{"subject":"u","difference":3}]}`. Each subject may appear at most once. Missing subject differences represent zero. Numeric paired differences are integers in `[-10^12,10^12]`. `prepare` accepts before and after lists of `{subject,value}` measured integers in the same range; subject sets must match, and the resulting difference must fit the difference range. A partition item is `{source,differences}`; `merge` accepts 1 through the number of registered subjects, with disjoint subject sets.
+
+IDs use one to 48 ASCII characters, starting with an alphanumeric followed by alphanumeric, dot, hyphen, or underscore. At most 256 distinct report IDs and 1,024 revisions, including the initial revision, may be recorded per experiment. A new `open` replaces the current experiment, allowing new IDs and revision numbers. History pages, assignment-index pages and lookup requests accept up to 128 entries. A percentile is an integer 0–100 (nearest rank, endpoints included). Predictions, counts and differences are JSON integers, while exact fractions are reduced strings such as `"1/8"` or `"0"`.
+
+Every request is a UTF-8 JSON object in a line up to 65,536 bytes including newline. Duplicate fields, invalid numerical constants and malformed records return a structured error. A failed request preserves the open experiment. Only a successfully processed publication operation advances its revision.
