@@ -3,9 +3,10 @@ from .contracts import Difference,Experiment,Report,RecordError,MAX_MEASUREMENT,
 
 
 def project(report,experiment):
-    values=[entry.difference for entry in report.differences]
-    values.extend([0]*(len(experiment.subjects)-len(values)))
-    return tuple(values)
+    # Align every term to the registered subject names: row order in the
+    # report is irrelevant, and a missing subject contributes a zero term.
+    named=report.by_subject()
+    return tuple(named.get(subject,0) for subject in experiment.subjects)
 
 
 def pair(raw,experiment):

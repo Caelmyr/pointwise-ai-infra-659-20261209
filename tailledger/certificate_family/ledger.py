@@ -44,6 +44,9 @@ class Ledger:
         if any(report.key in names for report in reports):
             raise FamilyError('duplicate_report','report has already entered this experiment')
         generation=self.revision+1
+        # All exact integer tail statistics and the joint-cap decision are
+        # derived before any collection changes, so a failure leaves no
+        # partial family state.
         entries=tuple(Certificate(report,estimate(self.experiment,report),generation) for report in reports)
         chosen=select(self.experiment,tuple(self.active.values()),entries)
         keys={entry.key for entry in chosen}
